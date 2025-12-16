@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mahi!</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+
+body {
+  margin: 0;
+  background: #0a0a0a;
+  font-family: 'Orbitron', sans-serif;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+h1 {
+  font-size: 4em;
+  text-align: center;
+  margin: 40px 0 20px 0;
+  color: #ff69b4;
+  text-shadow: 0 0 20px #ff69b4, 0 0 40px #ff1493;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff1493; }
+  100% { text-shadow: 0 0 30px #ff69b4, 0 0 60px #ff1493; }
+}
+
+.cake {
+  display: block;
+  margin: 0 auto;
+  width: 250px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #ff1493;
+}
+
+.avatar-container {
+  position: relative;
+  width: 250px;
+  height: 300px;
+  margin: 20px auto;
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.avatar {
+  width: 150px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.paper {
+  width: 180px;
+  height: 100px;
+  background: #fff;
+  color: #000;
+  position: absolute;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-5deg);
+  padding: 10px;
+  font-family: Arial, sans-serif;
+  font-size: 1em;
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  overflow: hidden;
+}
+
+.writing {
+  white-space: pre-wrap;
+  font-weight: bold;
+}
+
+/* Scrollable wishes */
+#wishes {
+  width: 90%;
+  max-width: 800px;
+  margin: 50px auto;
+  font-size: 1em;
+  text-align: center;
+  color: #ccc;
+  line-height: 1.8em;
+  animation: scrollText 60s linear infinite;
+}
+
+@keyframes scrollText {
+  0% { transform: translateY(100%); }
+  100% { transform: translateY(-100%); }
+}
+
+/* Balloons */
+.balloon {
+  position: absolute;
+  width: 30px;
+  height: 45px;
+  border-radius: 50%;
+  animation: rise 12s linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(100vh) rotate(0deg); }
+  100% { transform: translateY(-100vh) rotate(360deg); }
+}
+
+/* Snowflakes */
+.snowflake {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10px); }
+  100% { transform: translateY(110vh); }
+}
+</style>
+</head>
+<body>
+
+<h1>Happy Birthday Mahi!</h1>
+
+<img src="https://cdn.pixabay.com/photo/2017/12/10/14/47/cake-3014066_1280.png" class="cake" alt="Birthday Cake">
+
+<div class="avatar-container">
+  <img src="https://i.ibb.co/S5LVmWk/avatar.png" alt="Avatar" class="avatar">
+  <div class="paper"><span class="writing" id="wishText"></span></div>
+</div>
+
+<div id="wishes">
+<p>To my amazing friend, wishing you a day full of laughter and joy!</p>
+<p>May all your dreams come true and your year be full of adventures.</p>
+<p>Friends like you make life brighter and funnier. Cheers to many more memories!</p>
+<p>Keep shining, keep smiling, and keep being the awesome person you are!</p>
+<p>Enjoy this day to the fullest, dance, laugh, and eat cake like a legend!</p>
+<p>Life is brighter with friends like you. Cheers to another year of fun and happiness!</p>
+<p>Keep being amazing, and enjoy every moment of your special day!</p>
+<p>May this year bring you endless joy, adventure, and unforgettable memories!</p>
+<p>Friendship like ours is rare — never forget how awesome you are!</p>
+<p>Happy Birthday! Let’s make today unforgettable!</p>
+</div>
+
+<!-- Writing effect -->
+<script>
+const text = "Happy Birthday Mahi! Stay awesome!";
+let i = 0;
+function typeWriter() {
+  if(i < text.length) {
+    document.getElementById("wishText").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 100);
+  }
+}
+typeWriter();
+</script>
+
+<!-- Balloons -->
+<script>
+for(let i=0;i<10;i++){
+  let balloon=document.createElement('div');
+  balloon.className='balloon';
+  balloon.style.left=Math.random()*100+'vw';
+  balloon.style.background=`linear-gradient(135deg, hsl(${Math.random()*360},100%,70%), hsl(${Math.random()*360},100%,70%))`;
+  balloon.style.animationDuration=(6+Math.random()*6)+'s';
+  document.body.appendChild(balloon);
+}
+</script>
+
+<!-- Snow -->
+<script>
+for(let i=0;i<50;i++){
+  let snow=document.createElement('div');
+  snow.className='snowflake';
+  snow.style.left=Math.random()*100+'vw';
+  snow.style.animationDuration=(3+Math.random()*5)+'s';
+  snow.style.width = snow.style.height = (5 + Math.random()*5)+'px';
+  document.body.appendChild(snow);
+}
+</script>
+
+<!-- Music -->
+<audio autoplay loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
